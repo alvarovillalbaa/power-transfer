@@ -1,0 +1,190 @@
+{
+  "study": "en07/mission-transfer/1.0.0",
+  "question": "Which end-to-end routes retain a matched 24 kWh daily electrical service under a finite source cap, outages and storage losses? When does a lower-loss path lose its advantage?",
+  "boundary": "Normalized 1 kW DC load and 24 hours, contiguous outage at day end, recharge when online, initially and finally empty. Source is incident sunlight for all orbital alternatives and supplied electricity for terrestrial cases. Compare only within missions. No beam geometry, siting, operation or safety analysis.",
+  "storage_efficiency": [
+    "0.70",
+    "0.85",
+    "1"
+  ],
+  "receiver_storage_usable_kWh": 12,
+  "missions": {
+    "orbital": {
+      "source_cap_kW": 60,
+      "stages": [
+        "solar_to_DC",
+        "transmitter",
+        "propagation_and_capture",
+        "receiver",
+        "conditioning"
+      ],
+      "routes": {
+        "onboard_pv": [
+          [
+            "0.27",
+            "1",
+            "1",
+            "1",
+            "0.95"
+          ],
+          [
+            14,
+            10
+          ],
+          "0"
+        ],
+        "ground_laser": [
+          [
+            "0.22",
+            "0.50",
+            "0.75",
+            "0.50",
+            "0.95"
+          ],
+          [
+            18,
+            6
+          ],
+          "0"
+        ],
+        "ground_microwave": [
+          [
+            "0.22",
+            "0.75",
+            "0.40",
+            "0.75",
+            "0.95"
+          ],
+          [
+            18,
+            12
+          ],
+          "0"
+        ]
+      }
+    },
+    "corridor": {
+      "source_cap_kW": 3,
+      "stages": [
+        "conversion",
+        "transport",
+        "reconversion"
+      ],
+      "routes": {
+        "ac": [
+          [
+            "0.99",
+            "0.92",
+            "0.99"
+          ],
+          [
+            24,
+            18
+          ],
+          "0"
+        ],
+        "hvdc": [
+          [
+            "0.98",
+            "0.97",
+            "0.98"
+          ],
+          [
+            24,
+            18
+          ],
+          "0"
+        ],
+        "superconducting": [
+          [
+            "0.99",
+            "0.998",
+            "0.99"
+          ],
+          [
+            24,
+            18
+          ],
+          "0.08"
+        ],
+        "hydrogen_carrier": [
+          [
+            "0.70",
+            "0.88",
+            "0.52"
+          ],
+          [
+            24,
+            18
+          ],
+          "0"
+        ],
+        "ammonia_carrier": [
+          [
+            "0.56",
+            "0.97",
+            "0.45"
+          ],
+          [
+            24,
+            18
+          ],
+          "0"
+        ]
+      }
+    },
+    "short_gap": {
+      "source_cap_kW": 2,
+      "stages": [
+        "converter",
+        "coupling",
+        "rectifier"
+      ],
+      "routes": {
+        "conductive": [
+          [
+            "0.98",
+            "0.995",
+            "0.99"
+          ],
+          [
+            24,
+            18
+          ],
+          "0"
+        ],
+        "inductive": [
+          [
+            "0.97",
+            "0.90",
+            "0.97"
+          ],
+          [
+            24,
+            18
+          ],
+          "0"
+        ],
+        "resonant": [
+          [
+            "0.96",
+            "0.96",
+            "0.97"
+          ],
+          [
+            24,
+            18
+          ],
+          "0"
+        ]
+      }
+    }
+  },
+  "route_format": [
+    "assumed conversion fractions",
+    "nominal and interrupted available hours",
+    "source auxiliary kW while active"
+  ],
+  "sensitivity": "Vary propagation/coupling and transport stage to 70%, 100%, 120% of card capped at unity. Onboard PV has no path degradation. Evaluate every outage and efficiency, no dropping infeasible cases.",
+  "limitations": "All values are hypothetical, including uptime and capture. No capital costs, mass, footprint, orbital geometry, latency, lifetime, claimed range or construction prescription."
+}
